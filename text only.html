@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtitle Splitter - Dark Theme</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background-color: #121212; 
+    color: #f0f0f0; 
+    padding: 20px; 
+  }
+  textarea { 
+    width: 100%; 
+    height: 120px; 
+    margin-bottom: 10px; 
+    padding: 10px; 
+    background-color: #1e1e1e; 
+    color: #f0f0f0; 
+    border: 1px solid #333; 
+    border-radius: 5px; 
+  }
+  button { 
+    padding: 10px 20px; 
+    font-size: 16px; 
+    margin-right: 10px; 
+    background-color: #333; 
+    color: #f0f0f0; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+  }
+  button:hover { background-color: #555; }
+  #output { 
+    margin-top: 20px; 
+    background-color: #1e1e1e; 
+    padding: 10px; 
+    border-radius: 5px; 
+    min-height: 50px; 
+    white-space: pre-line; 
+    border: 1px solid #333;
+  }
+</style>
+</head>
+<body>
+
+<h2>แยกข้อความบรรทัดละ 20 ตัวอักษร (Dark Theme)</h2>
+<textarea id="inputText" placeholder="พิมพ์ข้อความยาว ๆ ที่นี่..."></textarea>
+<br>
+<button onclick="splitText()">แยกข้อความ</button>
+<button onclick="copyText()">Copy</button>
+
+<div id="output"></div>
+
+<script>
+function splitText() {
+    const text = document.getElementById('inputText').value.trim();
+    if (!text) return;
+
+    const maxLen = 20; // กำหนด 20 ตัวอักษรต่อบรรทัด
+    const words = text.split(/\s+/);
+    let lines = [];
+    let currentLine = '';
+
+    words.forEach(word => {
+        // ถ้าบรรทัดปัจจุบัน + คำนี้ไม่เกิน 20 ตัวอักษร
+        if ((currentLine + ' ' + word).trim().length <= maxLen) {
+            currentLine = (currentLine + ' ' + word).trim();
+        } else {
+            // เก็บบรรทัดปัจจุบันและเริ่มบรรทัดใหม่
+            if (currentLine) lines.push(currentLine);
+            currentLine = word;
+        }
+    });
+
+    if (currentLine) lines.push(currentLine);
+
+    document.getElementById('output').textContent = lines.join('\n');
+}
+
+function copyText() {
+    const output = document.getElementById('output');
+    navigator.clipboard.writeText(output.textContent)
+        .then(() => alert('คัดลอกเรียบร้อย!'))
+        .catch(() => alert('เกิดข้อผิดพลาดในการคัดลอก'));
+}
+</script>
+
+</body>
+</html>
